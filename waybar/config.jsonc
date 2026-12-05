@@ -1,0 +1,43 @@
+// Merge into ~/.config/waybar/config.jsonc, then add "group/hardware" to one of
+// your module lists, e.g. "modules-right": ["group/hardware", ...].
+//
+// Each resource is its own module: remove any you do not need from the group
+// and below. To monitor another mount point, pass --mount /path to the disk
+// subcommand (for example: hardware-panels.py disk --mount /home).
+{
+    "group/hardware": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/cpu",
+            "custom/memory",
+            "custom/disk"
+        ]
+    },
+
+    "custom/cpu": {
+        "exec": "~/.config/waybar/scripts/hardware-panels.py cpu",
+        "return-type": "json",
+        "format": " {text}",
+        "restart-interval": 5,
+        "tooltip": true,
+        "escape": false
+    },
+
+    "custom/memory": {
+        "exec": "~/.config/waybar/scripts/hardware-panels.py memory",
+        "return-type": "json",
+        "format": " {text}",
+        "restart-interval": 5,
+        "tooltip": true,
+        "escape": false
+    },
+
+    "custom/disk": {
+        "exec": "~/.config/waybar/scripts/hardware-panels.py disk",
+        "return-type": "json",
+        "format": " {text}",
+        "restart-interval": 5,
+        "tooltip": true,
+        "escape": false
+    }
+}
